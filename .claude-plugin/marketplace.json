@@ -1,0 +1,20 @@
+{
+  "name": "pm-skills",
+  "owner": {
+    "name": "Alex Wickstrom",
+    "url": "https://github.com/alexwickstrom"
+  },
+  "description": "Project-hygiene skills for coding agents: open-PR triage and board audits.",
+  "plugins": [
+    {
+      "name": "pm-skills",
+      "source": "./plugins/pm-skills",
+      "description": "Two read-only skills: pr-digest (one-screen open-PR briefing) and scrum-master (project board audit).",
+      "author": {
+        "name": "Alex Wickstrom"
+      },
+      "category": "productivity",
+      "tags": ["pull-requests", "code-review", "linear", "project-management", "triage"]
+    }
+  ]
+}

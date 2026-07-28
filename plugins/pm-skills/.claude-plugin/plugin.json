@@ -1,0 +1,10 @@
+{
+  "name": "pm-skills",
+  "description": "Two read-only skills: pr-digest (one-screen open-PR briefing) and scrum-master (project board audit).",
+  "author": {
+    "name": "Alex Wickstrom",
+    "url": "https://github.com/alexwickstrom"
+  },
+  "homepage": "https://github.com/alexwickstrom/pm-skills",
+  "license": "MIT"
+}
