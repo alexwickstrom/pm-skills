@@ -12,10 +12,11 @@
 
 ```bash
 claude plugin marketplace add alexwickstrom/pm-skills
-claude plugin install pm-skills@pm-skills
+claude plugin install pm@pm-skills
 ```
 
-Then type `/pm-skills:pr-digest` or `/pm-skills:scrum-master`. No local clone needed: Claude Code
+Then type `/pm:pr-digest` or `/pm:scrum-master` — or just ask in plain English ("summarize my open
+PRs for Checkout Revamp") and the right skill fires on its own. No local clone needed: Claude Code
 fetches the repo and keeps it updated. Run `/plugin marketplace update` to pull the latest — the
 plugin is deliberately unversioned, so every commit here counts as a release.
 
@@ -28,8 +29,8 @@ Copy either skill directory into wherever your agent looks for skills:
 
 ```bash
 git clone https://github.com/alexwickstrom/pm-skills
-cp -r pm-skills/plugins/pm-skills/skills/pr-digest ~/.claude/skills/
-cp -r pm-skills/plugins/pm-skills/skills/scrum-master ~/.claude/skills/
+cp -r pm-skills/plugins/pm/skills/pr-digest ~/.claude/skills/
+cp -r pm-skills/plugins/pm/skills/scrum-master ~/.claude/skills/
 ```
 
 They're plain markdown with YAML frontmatter — no code, no dependencies of their own.
@@ -101,7 +102,7 @@ an agent "how are my PRs doing" normally gets you six paragraphs and a check tal
 6. Sort closest-to-merge first, so the eye lands on today's wins.
 7. Read-only. It never pushes, comments, approves, or merges.
 
-Full text in [pr-digest/SKILL.md](./plugins/pm-skills/skills/pr-digest/SKILL.md).
+Full text in [pr-digest/SKILL.md](./plugins/pm/skills/pr-digest/SKILL.md).
 
 ## scrum-master
 
@@ -120,15 +121,15 @@ has no owner, and where two people are about to build the same thing.
 
 A big unassigned backlog is not a finding. Unowned *active*, *high-priority*, or *dated* work is.
 
-Full text in [scrum-master/SKILL.md](./plugins/pm-skills/skills/scrum-master/SKILL.md).
+Full text in [scrum-master/SKILL.md](./plugins/pm/skills/scrum-master/SKILL.md).
 
 ## Configure
 
 Both skills take the project name as an argument:
 
 ```
-/pm-skills:pr-digest Checkout Revamp
-/pm-skills:scrum-master Checkout Revamp between me and Dana
+/pm:pr-digest Checkout Revamp
+/pm:scrum-master Checkout Revamp between me and Dana
 ```
 
 To skip typing it, drop a `.claude/pr-digest.json` in the repo you use it on. Every key is optional:
@@ -151,11 +152,14 @@ To skip typing it, drop a `.claude/pr-digest.json` in the repo you use it on. Ev
 Fork, edit the `SKILL.md`, then swap your copy in:
 
 ```bash
-claude plugin uninstall pm-skills            # drop the upstream copy first:
+claude plugin uninstall pm@pm-skills         # drop the upstream copy first:
 claude plugin marketplace remove pm-skills   # fork and upstream share both names
 claude plugin marketplace add <your-username>/pm-skills
-claude plugin install pm-skills@pm-skills
+claude plugin install pm@pm-skills
 ```
+
+Prefer a bare `/pr-digest` with no plugin prefix? Use the copy-into-`~/.claude/skills/` install above
+instead of the plugin. You trade the `pm:` prefix for losing automatic updates.
 
 The output format is the part worth editing. Both skills are opinionated about brevity on purpose —
 if your team wants the full comment census, loosen Step 4 of `pr-digest`.
